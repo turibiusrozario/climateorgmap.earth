@@ -207,9 +207,9 @@
     <h1>Create your own map</h1>
 
     <div class="prose">
-      <p class="lead">Start a climate organization map for your state or region: a network map of coalitions and the groups in them, a geographic map, and lists of events, projects and actions. Point people keep their own group’s information current through Google Forms; your core team approves everything else. It’s the code behind the <a href="https://ma.climateorgmap.earth">MA Climate Organization Map</a>, with Massachusetts taken out.</p>
+      <p class="lead">Start a climate organization map for your state or region: a network map of coalitions and the groups in them, a geographic map, and lists of events, projects and actions. Point people keep their own group’s information current with the map’s own form (they sign in with an emailed link, or with Google if you add it); your core team approves everything else. It’s the code behind the <a href="https://ma.climateorgmap.earth">MA Climate Organization Map</a>, with Massachusetts taken out.</p>
 
-      <p>Everything is free: the site runs on GitHub Pages, the data lives in your Google Sheet, and the forms are Google Forms that the sheet builds for you. <strong>You edit one file, <a href="https://github.com/turibiusrozario-tutorials/template.climateorgmap.earth/blob/main/map.config.ts"><code>map.config.ts</code></a>.</strong></p>
+      <p>Everything is free: the site runs on GitHub Pages, the data lives in your Google Sheet, and the sheet’s script saves what people send through the map. <strong>You edit one file, <a href="https://github.com/turibiusrozario-tutorials/template.climateorgmap.earth/blob/main/map.config.ts"><code>map.config.ts</code></a>.</strong></p>
 
       <p>Want a <code>yourstate.climateorgmap.earth</code> address? See <a href="#address">Get a climateorgmap.earth address</a>. Your map works without one, at its GitHub Pages address.</p>
     </div>
@@ -230,8 +230,8 @@
         <tbody>
           <tr><th scope="row">Site build</th><td>after steps 4 and 10</td><td>about 2 minutes each</td><td><strong>Actions</strong> tab: yellow dot = running, green ✓ = done</td></tr>
           <tr><th scope="row">Your map’s menu</th><td>step 8, after reloading the sheet</td><td>5–10 seconds</td><td>a <strong>Climate Organization Map</strong> menu appears after <strong>Help</strong></td></tr>
-          <tr><th scope="row">Setup script</th><td>step 8</td><td>1–3 minutes</td><td>a popup “Built and shared with the core team…”</td></tr>
-          <tr><th scope="row">A form submission</th><td>step 11</td><td>about 1 minute</td><td>it shows on the map after a reload</td></tr>
+          <tr><th scope="row">Setup script</th><td>step 8</td><td>up to a minute</td><td>a popup “The sheet is set up. Next, deploy it as a web app…”</td></tr>
+          <tr><th scope="row">Your first group</th><td>step 11</td><td>about 1 minute</td><td>it shows on the map after a reload</td></tr>
         </tbody>
       </table>
     </div>
@@ -280,12 +280,12 @@
           <img src="setup/editor.svg" width="620" alt="The Apps Script editor: 1 replace the code, 2 Save">
         </li>
         <li>
-          <p><strong>Set up the sheet.</strong> Go back to the sheet’s tab and <strong>reload it</strong> (the browser’s reload button). ⏳ After 5–10 seconds a <strong>Climate Organization Map</strong> menu appears at the end of the menu bar. Click it → <strong>Set up sheet + forms (run once)</strong>.</p>
-          <img src="setup/menu.svg" width="620" alt="1 the Climate Organization Map menu after Help, 2 Set up sheet + forms">
+          <p><strong>Set up the sheet.</strong> Go back to the sheet’s tab and <strong>reload it</strong> (the browser’s reload button). ⏳ After 5–10 seconds a <strong>Climate Organization Map</strong> menu appears at the end of the menu bar. Click it → <strong>Set up sheet (run once)</strong>.</p>
+          <img src="setup/menu.svg" width="620" alt="1 the Climate Organization Map menu after Help, 2 Set up sheet">
           <p>Google asks for permission: <strong>OK</strong> → choose your account → “Google hasn’t verified this app”: <strong>Advanced</strong> → <strong>Go to Untitled project (unsafe)</strong> → tick <strong>Select all</strong> → <strong>Continue</strong>. (It’s your own script; “unverified” only means Google hasn’t reviewed it.) Tick <strong>Select all</strong>: without every permission, setup fails partway.</p>
           <img src="setup/permissions.svg" width="700" alt="1 OK, 2 Advanced, 3 Go to Untitled project (unsafe), 4 Select all, 5 Continue">
-          <p>If nothing happens after <strong>Continue</strong>, click <strong>Set up sheet + forms</strong> again. It then asks two things: your map’s address (<code>https://&lt;your-github-name&gt;.github.io/&lt;repo-name&gt;/</code>, also shown at the top of the checklist) → <strong>OK</strong>; and your core team’s emails, separated by commas (blank = just you) → <strong>OK</strong>.</p>
-          <p>⏳ <strong>Then don’t touch anything for 1–3 minutes.</strong> The script works on its own: a “Running script” box shows at the top, and tabs and forms appear one by one. It’s done when a popup says “Built and shared with the core team…”: click <strong>OK</strong>.</p>
+          <p>If nothing happens after <strong>Continue</strong>, click <strong>Set up sheet</strong> again. It then asks two things: your map’s address (<code>https://&lt;your-github-name&gt;.github.io/&lt;repo-name&gt;/</code>, also shown at the top of the checklist) → <strong>OK</strong>; and your core team’s emails, separated by commas (blank = just you) → <strong>OK</strong>.</p>
+          <p>⏳ <strong>Then don’t touch anything for up to a minute.</strong> The script works on its own: a “Running script” box shows at the top, and the tabs appear one by one. It’s done when a popup says “The sheet is set up. Next, deploy it as a web app…”: click <strong>OK</strong>.</p>
         </li>
         <li>
           <p><strong>Publish the sheet’s data.</strong> In the <strong>Apps Script</strong> tab: <strong>Deploy</strong> (blue, top right) → <strong>New deployment</strong> → click the <strong>gear</strong> next to “Select type” → <strong>Web app</strong>. Set <strong>Execute as: Me</strong> and <strong>Who has access: Anyone</strong>, click <strong>Deploy</strong>. If it shows <strong>Authorize access</strong>, click it and allow everything as in step 8 (OK, Advanced, Go to …, Select all, Continue).</p>
@@ -304,11 +304,11 @@
           <p><strong>Connect the map to the sheet.</strong> Edit <code>map.config.ts</code> again (pencil, as in step 4): paste the URL between the quotes of <code>dataUrl: ""</code>. <strong>Commit changes…</strong> → <strong>Commit directly to the main branch</strong> → <strong>Commit changes</strong>. ⏳ After the build (about 2 minutes), reload the checklist: every step is green.</p>
         </li>
         <li>
-          <p><strong>Try it.</strong> Open your map, press <strong>+</strong>, and add your first group. ⏳ It shows on the map about a minute after you submit (reload the map). Delete test rows in the sheet when you’re done.</p>
+          <p><strong>Try it.</strong> Open your map, press <strong>+</strong> → <strong>Add or update an organization</strong>, fill it in and send it with one of your core team’s emails: the map emails a sign-in link, and opening it sends the form. ⏳ It shows on the map about a minute later (reload the map). Someone who isn’t on the sheet’s <strong>Editors</strong> tab waits in <strong>Needs Review</strong> instead. Delete test rows in the sheet when you’re done.</p>
         </li>
       </ol>
 
-      <p class="note">That’s it: approved form submissions show on the map within a minute, and a backup of the data is saved into the repo every night.</p>
+      <p class="note">That’s it: approved changes show on the map within a minute, and a backup of the data is saved into the repo every night. Optional next steps: <a href="#google-signin">Sign in with Google</a> and <a href="#about">your About page</a>.</p>
     </div>
 
     <h2 id="config">What <code>map.config.ts</code> sets</h2>
@@ -323,22 +323,43 @@
           <tr><th scope="row"><code>state</code></th><td>Two-letter code. Fills in where the geographic map opens, the main city (where a group with no address yet is placed), the time zone and the state name</td></tr>
           <tr><th scope="row"><code>landAcknowledgement</code></th><td>Shown on the loading screen and under “Land acknowledgement” in the menu</td></tr>
           <tr><th scope="row"><code>dataUrl</code></th><td>The sheet’s web app URL (step 9)</td></tr>
+          <tr><th scope="row"><code>googleClientId</code></th><td>Optional: turns on <strong>Sign in with Google</strong> (<a href="#google-signin">below</a>)</td></tr>
+          <tr><th scope="row"><code>contactEmail</code></th><td>Optional: your team’s email, shown on the privacy page (default: it points to the About page’s contact form)</td></tr>
+          <tr><th scope="row"><code>team</code></th><td>Optional: first names of who answers the map’s chat, e.g. <code>["Ana", "Sam"]</code></td></tr>
           <tr><th scope="row">optional</th><td><code>shortTitle</code>, <code>timeZone</code>, <code>bounds</code>, <code>fallback</code>, <code>exampleTowns</code>, <code>exampleOrgs</code>, <code>geo</code> (see <a href="https://github.com/turibiusrozario-tutorials/template.climateorgmap.earth/blob/main/src/map-config.ts"><code>src/map-config.ts</code></a>)</td></tr>
         </tbody>
       </table>
     </div>
 
     <div class="prose">
-      <p>The sheet reads the name and state from your site, and the site reads the forms from the sheet, so nothing else is copied by hand.</p>
+      <p>To add an optional setting, add a line inside the <code>{ … }</code>, e.g. <code>contactEmail: "team@example.org",</code>. The sheet reads the name, state and Google sign-in ID from your site, so nothing else is copied by hand.</p>
+    </div>
+
+    <h2 id="google-signin">Optional: Sign in with Google</h2>
+
+    <div class="prose">
+      <p>Without it, people sign in with a link sent to their email. To add the <strong>Sign in with Google</strong> button:</p>
+      <ol>
+        <li>In the <a href="https://console.cloud.google.com/">Google Cloud console</a>, make a project for your map → <strong>APIs &amp; Services → Credentials → Create credentials → OAuth client ID → Web application</strong>. If it asks for the consent screen first, give your map’s name, your team’s email, and your privacy page: <code>https://&lt;your map’s address&gt;/privacy.html</code>.</li>
+        <li>Under <strong>Authorized JavaScript origins</strong>, add your map’s origin (<code>https://&lt;your-github-name&gt;.github.io</code>, and later your custom address). Copy the <strong>client ID</strong> (it’s public, not a secret).</li>
+        <li>In <code>map.config.ts</code>, add <code>googleClientId: "&lt;the client ID&gt;",</code> and commit. After the build, run <strong>Connect to the map’s website</strong> from the sheet’s menu so the sheet reads it too. <code>setup.html</code> shows whether it’s on.</li>
+      </ol>
+    </div>
+
+    <h2 id="about">Your About page</h2>
+
+    <div class="prose">
+      <p><code>&lt;your map&gt;/about.html</code> starts with general text, your live counts and a <strong>Contact us</strong> form (messages go to the sheet’s <strong>Feedback</strong> tab). To add your team, your story and contributors, add <code>public/about.json</code> with any of the page’s sections (copy their shape from the JSON in <a href="https://github.com/turibiusrozario-tutorials/template.climateorgmap.earth/blob/main/about.html"><code>about.html</code></a>), e.g. <code>{ "team": { "title": "Meet the team", "members": [{ "name": "Ana", "bio": "…", "photo": "about/ana.jpg" }] } }</code>, and put photos in <code>public/about/</code>. These are your own files, so updates never touch them.</p>
     </div>
 
     <h2 id="updates">Get updates</h2>
 
     <div class="prose">
       <ol>
-        <li>On your fork’s GitHub page: <strong>Sync fork → Update branch</strong>. The template never changes <code>map.config.ts</code>, your data or your logos, so this doesn’t conflict. Don’t edit the template’s other files in your copy.</li>
-        <li>Open your <code>setup.html</code>. If <strong>Sheet script up to date</strong> isn’t green: copy the script again, paste it over <code>Code.gs</code>, <strong>Save</strong>, then <strong>Deploy → Manage deployments → ✏️ → Version: New version → Deploy</strong> (the URL stays the same), and run <strong>Update the forms</strong> from the sheet’s menu.</li>
+        <li>On your fork’s GitHub page: <strong>Sync fork → Update branch</strong>. The template never changes <code>map.config.ts</code>, your data or your logos, so this doesn’t conflict. Don’t edit the template’s other files (the README included) in your copy.</li>
+        <li>Open your <code>setup.html</code>. If <strong>Sheet script up to date</strong> isn’t green: copy the script again, paste it over <code>Code.gs</code>, <strong>Save</strong>, then <strong>Deploy → Manage deployments → ✏️ → Version: New version → Deploy</strong> (the URL stays the same).</li>
       </ol>
+      <p><strong>Maps set up before December 2026</strong> had Google Forms. After this update the map opens its own form instead (the Google Forms keep working, and their menu items stay). Paste the new script and deploy a new version, as above: the map’s form, sign-in and the About page’s contact form all need it.</p>
     </div>
 
     <h2 id="address">Get a climateorgmap.earth address</h2>
@@ -348,6 +369,7 @@
       <ol>
         <li><strong>Request:</strong> fill in the <a href="https://forms.gle/1gS3FvUfXBEd3iXr6">subdomain request form</a>.</li>
         <li><strong>Wait for next steps.</strong> We’ll reply with what to do. Until then, leave your fork’s <strong>Custom domain</strong> setting empty.</li>
+        <li><strong>When the address works:</strong> in the sheet’s menu, run <strong>Connect to the map’s website</strong> with the new address, and add it to your Google sign-in’s <strong>Authorized JavaScript origins</strong> if you use one.</li>
       </ol>
       <p>If a map shuts down, its DNS record is removed so the address can’t be taken over.</p>
     </div>
@@ -356,9 +378,9 @@
 
     <div class="prose">
       <ul>
-        <li>The sheet’s script and web app run as the Google account that set them up. If that account closes, the forms stop recording and the map stops updating. Use a shared team account, or write down who takes over.</li>
+        <li>The sheet’s script and web app run as the Google account that set them up. If that account closes, the map’s form stops saving and the map stops updating. Use a shared team account, or write down who takes over.</li>
         <li>The fork belongs to whoever made it: add a second maintainer (<strong>Settings → Collaborators</strong>).</li>
-        <li>Share the sheet only with your core team. Point people never open it: they use the forms. On the sheet’s <strong>Editors</strong> tab, give each group’s point person (up to three) the group’s id.</li>
+        <li>Share the sheet only with your core team. Point people never open it: they sign in on the map. On the sheet’s <strong>Editors</strong> tab, give each group’s point person (up to three) the group’s id.</li>
       </ul>
     </div>
 
@@ -372,19 +394,19 @@
         <tbody>
           <tr><th scope="row">The website</th><td>The map people look at. Never changes data itself.</td><td>Your fork, published by GitHub Pages (<code>.github/workflows/pages.yml</code>)</td></tr>
           <tr><th scope="row">The Google Sheet</th><td>The source of truth: every coalition, group, event, project and action, and who may edit each.</td><td>Your Google Drive</td></tr>
-          <tr><th scope="row">Google Forms</th><td>How point people add and fix their group’s information (Google sign-in; others wait in <strong>Needs Review</strong>).</td><td>Built by the sheet’s script (<code>apps-script/Code.gs</code>)</td></tr>
+          <tr><th scope="row">The map’s form</th><td>How point people add and fix their group’s information: they sign in on the map (emailed link, or Google), and changes from anyone not on <strong>Editors</strong> wait in <strong>Needs Review</strong>. Each group can also get a private review page (<code>confirm.html</code>; sheet menu → <strong>Make confirmation links</strong>).</td><td>Built into the map (<code>src/quickform.ts</code>); saved by the sheet’s script (<code>apps-script/SignIn.gs</code>, <code>Confirm.gs</code>, <code>Code.gs</code>)</td></tr>
         </tbody>
       </table>
     </div>
 
     <div class="prose">
-      <p>The sheet’s web app publishes only public tabs (never Editors, Needs Review, Feedback or Change Log), plus the forms’ links. The site falls back to <code>public/data.json</code> (the nightly backup, <code>.github/workflows/sync-data.yml</code>) when Google is unreachable. More on the sheet: <a href="https://github.com/turibiusrozario-tutorials/template.climateorgmap.earth/blob/main/apps-script/SETUP.md"><code>apps-script/SETUP.md</code></a>.</p>
+      <p>The sheet’s web app publishes only public tabs (never Editors, Needs Review, Feedback or Change Log). The site falls back to <code>public/data.json</code> (the nightly backup, <code>.github/workflows/sync-data.yml</code>) when Google is unreachable. More on the sheet: <a href="https://github.com/turibiusrozario-tutorials/template.climateorgmap.earth/blob/main/apps-script/SETUP.md"><code>apps-script/SETUP.md</code></a>.</p>
     </div>
   </main>
 
   <footer>
     <div class="wrap">
-      <p>This guide follows the <a href="https://github.com/turibiusrozario-tutorials/template.climateorgmap.earth">template’s README</a>, tested 2026-11-01. If a step differs from what you see, the README is the more current source.</p>
+      <p>This guide follows the <a href="https://github.com/turibiusrozario-tutorials/template.climateorgmap.earth">template’s README</a>, steps updated 2026-12-13 and not re-tested yet. If a step differs from what you see, the README is the more current source.</p>
       <p><a href="../">All maps</a> · <a href="https://github.com/turibiusrozario/climateorgmap.earth">Source on GitHub</a></p>
     </div>
   </footer>

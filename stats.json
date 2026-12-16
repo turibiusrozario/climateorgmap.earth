@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-14T22:46:37Z",
+  "generated_at": "2026-12-16T01:16:33Z",
   "maps": {
     "ma": {
-      "checked_at": "2026-12-14T22:46:37Z",
+      "checked_at": "2026-12-16T01:16:33Z",
       "site": {
         "ok": true,
         "http": 200
@@ -11,14 +11,14 @@
         "ok": true
       },
       "source": "feed",
-      "organizations": 157,
+      "organizations": 158,
       "coalitions": 8,
-      "events": 115,
-      "projects": 155,
-      "actions": 74,
-      "last_updated": "2026-12-14T18:03:32.875Z",
-      "feed_generated_at": "2026-12-14T22:46:41.910Z",
-      "counts_as_of": "2026-12-14T22:46:37Z",
+      "events": 113,
+      "projects": 154,
+      "actions": 73,
+      "last_updated": "2026-12-15T20:21:01.670Z",
+      "feed_generated_at": "2026-12-16T01:16:38.406Z",
+      "counts_as_of": "2026-12-16T01:16:33Z",
       "health": "up"
     }
   }

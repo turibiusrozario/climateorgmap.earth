@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-24T12:32:20Z",
+  "generated_at": "2026-12-25T12:18:04Z",
   "maps": {
     "ma": {
-      "checked_at": "2026-12-24T12:32:20Z",
+      "checked_at": "2026-12-25T12:18:04Z",
       "site": {
         "ok": true,
         "http": 200
@@ -17,8 +17,8 @@
       "projects": 162,
       "actions": 75,
       "last_updated": "2026-12-24T03:02:15.692Z",
-      "feed_generated_at": "2026-12-24T12:32:29.290Z",
-      "counts_as_of": "2026-12-24T12:32:20Z",
+      "feed_generated_at": "2026-12-25T12:18:11.313Z",
+      "counts_as_of": "2026-12-25T12:18:04Z",
       "health": "up"
     }
   }
